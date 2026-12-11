@@ -1,0 +1,526 @@
+/* =========================================================
+   GLOBAL RESET
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  color: #222;
+  background: #f5f6f8;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+
+/* =========================================================
+   COMMON TOP HEADER
+   ========================================================= */
+
+.top-bar {
+  height: 64px;
+  width: 100%;
+  background: #5b9bea;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 28px;
+
+  color: white;
+}
+
+.app-title {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  font-size: 15px;
+}
+
+.user-email {
+  font-size: 15px;
+  color: white;
+}
+
+
+/* =========================================================
+   LOGOUT BUTTON
+   ========================================================= */
+
+.logout-button {
+  border: none;
+  background: transparent;
+  color: white;
+
+  font-size: 22px;
+
+  cursor: pointer;
+
+  padding: 4px 6px;
+
+  transition: opacity 0.2s ease;
+}
+
+.logout-button:hover {
+  opacity: 0.75;
+}
+
+
+/* =========================================================
+   MAIN LAYOUT
+   ========================================================= */
+
+.main-layout {
+  display: flex;
+  width: 100%;
+  min-height: calc(100vh - 64px);
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.sidebar {
+  width: 230px;
+  min-width: 230px;
+
+  background: #ffffff;
+
+  border-right: 1px solid #ddd;
+
+  min-height: calc(100vh - 64px);
+}
+
+.menu-item {
+  min-height: 56px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 0 24px;
+
+  font-size: 15px;
+  color: #222;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.menu-item:hover {
+  background: #f1f2f4;
+}
+
+.menu-item.active {
+  background: #eeeeee;
+}
+
+.menu-icon {
+  width: 18px;
+  text-align: center;
+
+  font-size: 16px;
+}
+
+
+/* =========================================================
+   COMMON CONTENT AREA
+   ========================================================= */
+
+.content {
+  flex: 1;
+
+  padding: 30px 28px;
+
+  min-width: 0;
+}
+
+.content h2 {
+  margin: 0 0 22px 0;
+
+  font-size: 28px;
+  font-weight: 500;
+
+  color: #222;
+}
+
+
+/* =========================================================
+   COMMON TABLE
+   ========================================================= */
+
+.table-container {
+  width: 100%;
+
+  background: white;
+
+  border: 1px solid #ddd;
+  border-radius: 8px;
+
+  overflow: hidden;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  font-size: 15px;
+}
+
+thead {
+  background: #fafafa;
+}
+
+th {
+  text-align: left;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  padding: 15px 14px;
+
+  border-bottom: 1px solid #ddd;
+}
+
+td {
+  padding: 15px 14px;
+
+  font-size: 15px;
+
+  border-bottom: 1px solid #eee;
+
+  vertical-align: middle;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #fafafa;
+}
+
+
+/* =========================================================
+   STATUS
+   ========================================================= */
+
+.status {
+  display: inline-block;
+
+  padding: 6px 12px;
+
+  border-radius: 20px;
+
+  font-size: 14px;
+}
+
+.status.pending {
+  background: #fff0c7;
+  color: #9a6b00;
+}
+
+.status.approved {
+  background: #d9f5df;
+  color: #207a35;
+}
+
+.status.rejected {
+  background: #ffe0e0;
+  color: #b3261e;
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+   ========================================================= */
+
+.cancel-button,
+.view-button {
+  padding: 8px 16px;
+
+  border-radius: 5px;
+
+  font-size: 14px;
+
+  cursor: pointer;
+
+  background: white;
+}
+
+.cancel-button {
+  color: #e53935;
+  border: 1px solid #e53935;
+}
+
+.cancel-button:hover {
+  background: #fff1f1;
+}
+
+.view-button {
+  color: #1976d2;
+  border: 1px solid #1976d2;
+}
+
+.view-button:hover {
+  background: #eef6ff;
+}
+
+
+/* =========================================================
+   NO RECORDS
+   ========================================================= */
+
+.no-records {
+  width: 100%;
+
+  padding: 28px;
+
+  background: white;
+
+  border: 1px solid #ddd;
+  border-radius: 8px;
+
+  text-align: center;
+
+  font-size: 15px;
+
+  color: #777;
+}
+
+
+/* =========================================================
+   ERROR
+   ========================================================= */
+
+.error {
+  margin-bottom: 20px;
+
+  padding: 12px 16px;
+
+  border-radius: 5px;
+
+  background: #ffe5e5;
+
+  color: #c62828;
+
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+
+.dashboard-page {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.dashboard-content {
+  flex: 1;
+
+  padding: 48px 60px;
+
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(300px, 1fr));
+
+  gap: 28px;
+
+  align-content: start;
+}
+
+
+/* Dashboard cards */
+
+.dashboard-card {
+  min-height: 165px;
+
+  padding: 30px 32px;
+
+  border-radius: 12px;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-card h2 {
+  margin: 0 0 28px 0;
+
+  font-size: 23px;
+  font-weight: 500;
+}
+
+
+/* Leave card */
+
+.leave-card {
+  background: #b9f2d0;
+}
+
+
+/* Attendance card */
+
+.attendance-card {
+  background: #dfc3f7;
+}
+
+
+/* Dashboard buttons */
+
+.action-button {
+  min-width: 230px;
+
+  padding: 12px 24px;
+
+  border: none;
+
+  border-radius: 25px;
+
+  background: #1683d8;
+
+  color: white;
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.action-button:hover {
+  background: #126db5;
+}
+
+
+/* =========================================================
+   ATTENDANCE HISTORY
+   ========================================================= */
+
+.attendance-history-page {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.attendance-history-page .content {
+  flex: 1;
+}
+
+
+/* =========================================================
+   LEAVE HISTORY
+   ========================================================= */
+
+.leave-history-page {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.leave-history-page .content {
+  flex: 1;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .dashboard-content {
+    grid-template-columns: 1fr;
+
+    padding: 30px;
+  }
+
+  .sidebar {
+    width: 210px;
+    min-width: 210px;
+  }
+
+  .content {
+    padding: 25px;
+  }
+}
+
+
+@media (max-width: 700px) {
+
+  .main-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 100%;
+
+    min-height: auto;
+
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .menu-item {
+    min-width: 170px;
+  }
+
+  .dashboard-content {
+    grid-template-columns: 1fr;
+
+    padding: 25px 20px;
+  }
+
+  .top-bar {
+    padding: 0 18px;
+  }
+
+  .app-title {
+    font-size: 16px;
+  }
+
+  .user-email {
+    font-size: 13px;
+  }
+
+  .content h2 {
+    font-size: 24px;
+  }
+
+  table {
+    min-width: 700px;
+  }
+
+  .table-container {
+    overflow-x: auto;
+  }
+}

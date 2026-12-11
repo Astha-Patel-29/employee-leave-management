@@ -1,0 +1,120 @@
+<div class="admin-dashboard">
+
+  <!-- Top Header -->
+  <header class="top-bar">
+    <div class="app-title">
+      ☰ Employee Management System
+    </div>
+
+    <div class="admin-user">
+      Admin
+      <span class="logout-icon">⇥</span>
+    </div>
+  </header>
+
+  <div class="main-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <div class="menu-item active">
+        <span>⌂</span>
+        <span>Dashboard</span>
+      </div>
+
+      <div class="menu-item" routerLink="/admin/employees">
+      
+        <span>👥</span>
+        <span>Employees</span>
+      
+      </div>
+
+      <div class="menu-item"
+      routerLink="/admin/departments">
+        <span>▣</span>
+        <span>Departments</span>
+      </div>
+
+      <div class="menu-item" routerLink="/admin/leaves">
+      
+        <span>▤</span>
+        <span>Leaves</span>
+      
+      </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+
+      <h2>Admin Dashboard</h2>
+
+      <!-- Summary Cards -->
+      <div class="dashboard-cards">
+
+        <div class="dashboard-card">
+          <h3>Total Salary</h3>
+          <p>₹ 0</p>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Total Employees</h3>
+          <p>{{ totalEmployees }}</p>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Departments</h3>
+          <p>{{ totalDepartments }}</p>
+        </div>
+
+      </div>
+
+      <!-- Employees on Leave -->
+      <div class="leave-section">
+
+  <h3>Employee On Leave Today</h3>
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>Employee ID</th>
+        <th>Leave Type</th>
+        <th>Status</th>
+        <th>Reason</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let leave of employeesOnLeaveToday">
+
+        <td>{{ leave.employeeId }}</td>
+
+        <td>{{ leave.leaveType }}</td>
+
+        <td>{{ leave.status }}</td>
+
+        <td>{{ leave.reason }}</td>
+
+      </tr>
+
+      <tr *ngIf="employeesOnLeaveToday.length === 0">
+
+        <td colspan="4">
+          No employees are on leave today.
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
+
+    </main>
+
+  </div>
+
+</div>

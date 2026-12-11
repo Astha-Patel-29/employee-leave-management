@@ -1,0 +1,109 @@
+<div class="dashboard-page">
+
+  <!-- Header -->
+  <header class="top-bar">
+
+    <div class="app-title">
+      ☰ Employee Management System
+    </div>
+
+    <div class="user-section">
+
+      <span class="user-email">
+        {{ userEmail }}
+      </span>
+
+      <button
+        class="logout-button"
+        (click)="logout()"
+        title="Logout">
+
+        ⇥
+
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- Main Layout -->
+  <div class="main-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <div class="menu-item active">
+
+        <span class="menu-icon">⌂</span>
+
+        <span>Employee Dashboard</span>
+
+      </div>
+
+
+      <div
+        class="menu-item"
+        (click)="leaveHistory()">
+
+        <span class="menu-icon">▣</span>
+
+        <span>Leaves</span>
+
+      </div>
+
+
+      <div
+        class="menu-item"
+        (click)="goToAttendanceHistory()">
+
+        <span class="menu-icon">▥</span>
+
+        <span>Attendance History</span>
+
+      </div>
+
+    </aside>
+
+
+    <!-- Dashboard Content -->
+    <main class="dashboard-content">
+
+      <!-- Apply Leave -->
+      <div class="dashboard-card leave-card">
+
+        <h2>Apply Leaves</h2>
+
+        <button
+          type="button"
+          class="action-button"
+          (click)="applyLeave()">
+
+          Apply Leave
+
+        </button>
+
+      </div>
+
+
+      <!-- Attendance -->
+      <div class="dashboard-card attendance-card">
+
+        <h2>Mark Your Attendance</h2>
+
+        <button
+          type="button"
+          class="action-button"
+          (click)="markAttendance()">
+
+          Mark Present Today
+
+        </button>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</div>

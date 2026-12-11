@@ -1,0 +1,171 @@
+<div class="department-page">
+
+  <!-- Header -->
+  <div class="page-header">
+
+    <div>
+      <h2>Department Management</h2>
+      <p>Manage departments and employee allocation</p>
+    </div>
+
+    <button
+      class="add-button"
+      (click)="openAddForm()">
+
+      + Add Department
+
+    </button>
+
+  </div>
+
+
+  <!-- Messages -->
+
+  <div
+    class="success-message"
+    *ngIf="message">
+
+    {{ message }}
+
+  </div>
+
+  <div
+    class="error-message"
+    *ngIf="errorMessage">
+
+    {{ errorMessage }}
+
+  </div>
+
+
+  <!-- Add/Edit Form -->
+
+  <div
+    class="form-card"
+    *ngIf="showForm">
+
+    <h3>
+      {{ isEditMode ? 'Edit Department' : 'Add Department' }}
+    </h3>
+
+    <div class="form-group">
+
+      <label>
+        Department Name
+      </label>
+
+      <input
+        type="text"
+        [(ngModel)]="departmentName"
+        placeholder="Enter department name"
+      />
+
+    </div>
+
+    <div class="form-actions">
+
+      <button
+        class="cancel-button"
+        (click)="closeForm()">
+
+        Cancel
+
+      </button>
+
+      <button
+        class="save-button"
+        (click)="saveDepartment()">
+
+        {{ isEditMode ? 'Update Department' : 'Add Department' }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- Department Table -->
+
+  <div class="table-card">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+
+          <th>Department</th>
+
+          <th>Employees</th>
+
+          <th>Actions</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr
+          *ngFor="let department of departments">
+
+          <td>
+            {{ department.departmentId }}
+          </td>
+
+          <td>
+            {{ department.departmentName }}
+          </td>
+
+          <td>
+            {{ department.employeeCount }}
+          </td>
+
+          <td class="actions">
+
+            <button
+              class="edit-button"
+              (click)="openEditForm(department)">
+
+              Edit
+
+            </button>
+
+            <button
+              class="delete-button"
+              (click)="deleteDepartment(department)">
+
+              Delete
+
+            </button>
+
+          </td>
+
+        </tr>
+
+
+        <!-- No data -->
+
+        <tr
+          *ngIf="departments.length === 0">
+
+          <td
+            colspan="4"
+            class="no-data">
+
+            No departments found.
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

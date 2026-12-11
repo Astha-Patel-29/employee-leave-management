@@ -1,0 +1,155 @@
+<div class="attendance-history-page">
+
+  <!-- Header -->
+  <header class="top-bar">
+
+    <div class="app-title">
+      ☰ Employee Management System
+    </div>
+
+    <div class="user-section">
+
+      <span class="user-email">
+        {{ userEmail }}
+      </span>
+
+      <button
+        class="logout-button"
+        (click)="logout()"
+        title="Logout">
+
+        ⇥
+
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- Main Layout -->
+  <div class="main-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <!-- Dashboard -->
+      <div
+        class="menu-item"
+        (click)="goBack()">
+
+        <span class="menu-icon">⌂</span>
+
+        <span>
+          Employee Dashboard
+        </span>
+
+      </div>
+
+
+      <!-- Leaves -->
+      <div
+        class="menu-item"
+        routerLink="/leave-history">
+
+        <span class="menu-icon">▣</span>
+
+        <span>
+          Leaves
+        </span>
+
+      </div>
+
+
+      <!-- Attendance -->
+      <div class="menu-item active">
+
+        <span class="menu-icon">▥</span>
+
+        <span>
+          Attendance History
+        </span>
+
+      </div>
+
+    </aside>
+
+
+    <!-- Content -->
+    <main class="content">
+
+      <h2>
+        Attendance History
+      </h2>
+
+
+      <!-- Error Message -->
+      <div
+        class="error"
+        *ngIf="errorMessage">
+
+        {{ errorMessage }}
+
+      </div>
+
+
+      <!-- Attendance Table -->
+      <div
+        class="table-container"
+        *ngIf="attendances.length > 0">
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>
+                Date
+              </th>
+
+              <th>
+                Type
+              </th>
+
+            </tr>
+
+          </thead>
+
+
+          <tbody>
+
+            <tr
+              *ngFor="let attendance of attendances">
+
+              <td>
+                {{ attendance.date | date:'dd/MM/yyyy' }}
+              </td>
+
+              <td>
+                {{ attendance.type }}
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+
+      <!-- No Records -->
+      <div
+        class="no-records"
+        *ngIf="attendances.length === 0 && !errorMessage">
+
+        No attendance records found.
+
+      </div>
+
+    </main>
+
+  </div>
+
+</div>

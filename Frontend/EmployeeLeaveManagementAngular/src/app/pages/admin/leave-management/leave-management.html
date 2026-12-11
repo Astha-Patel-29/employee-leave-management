@@ -1,0 +1,163 @@
+<div class="leave-page">
+
+  <!-- Page Header -->
+
+  <div class="page-header">
+
+    <div>
+      <h2>Leave Management</h2>
+      <p>Manage employee leave requests</p>
+    </div>
+
+  </div>
+
+
+  <!-- Summary Cards -->
+
+  <div class="summary-cards">
+
+    <div class="summary-card">
+      <h3>Total Leaves</h3>
+      <p>{{ leaves.length }}</p>
+    </div>
+
+    <div class="summary-card pending">
+      <h3>Pending</h3>
+      <p>{{ getPendingCount() }}</p>
+    </div>
+
+    <div class="summary-card approved">
+      <h3>Approved</h3>
+      <p>{{ getApprovedCount() }}</p>
+    </div>
+
+    <div class="summary-card rejected">
+      <h3>Rejected</h3>
+      <p>{{ getRejectedCount() }}</p>
+    </div>
+
+  </div>
+
+
+  <!-- Leave Table -->
+
+  <div class="leave-table-container">
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>ID</th>
+          <th>Employee ID</th>
+          <th>Leave Type</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Reason</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+
+      </thead>
+
+
+      <tbody>
+
+        <tr *ngFor="let leave of leaves">
+
+          <td>
+            {{ leave.leaveId }}
+          </td>
+
+          <td>
+            {{ leave.employeeId }}
+          </td>
+
+          <td>
+            {{ leave.leaveType }}
+          </td>
+
+          <td>
+            {{ leave.startDate | date:'dd-MM-yyyy' }}
+          </td>
+
+          <td>
+            {{ leave.endDate | date:'dd-MM-yyyy' }}
+          </td>
+
+          <td class="reason">
+            {{ leave.reason }}
+          </td>
+
+          <td>
+
+            <span
+              class="status-badge"
+              [ngClass]="{
+                'pending-status': leave.status === 'Pending',
+                'approved-status': leave.status === 'Approved',
+                'rejected-status': leave.status === 'Rejected'
+              }">
+
+              {{ leave.status }}
+
+            </span>
+
+          </td>
+
+
+          <td class="actions">
+
+            <!-- Pending -->
+
+            <ng-container *ngIf="leave.status === 'Pending'">
+
+              <button
+                class="approve-btn"
+                (click)="approveLeave(leave.leaveId)">
+                Approve
+              </button>
+
+              <button
+                class="reject-btn"
+                (click)="rejectLeave(leave.leaveId)">
+                Reject
+              </button>
+
+            </ng-container>
+
+
+            <!-- Approved / Rejected -->
+
+            <button
+              class="delete-btn"
+              (click)="deleteLeave(leave.leaveId)">
+              Delete
+            </button>
+
+          </td>
+
+        </tr>
+
+
+        <!-- No Data -->
+
+        <tr *ngIf="leaves.length === 0">
+
+          <td
+            colspan="8"
+            class="no-data">
+
+            No leave requests found.
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

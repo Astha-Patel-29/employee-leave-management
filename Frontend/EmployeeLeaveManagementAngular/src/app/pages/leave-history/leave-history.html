@@ -1,0 +1,210 @@
+<div class="leave-history-page">
+
+  <!-- Header -->
+  <header class="top-bar">
+
+    <div class="app-title">
+      ☰ Employee Management System
+    </div>
+
+    <div class="user-section">
+
+    <span class="user-email">
+      {{ userEmail }}
+    </span>
+
+    <button
+      class="logout-button"
+      (click)="logout()"
+      title="Logout">
+
+      ⇥
+
+    </button>
+
+  </div>
+
+  </header>
+
+
+  <!-- Main Layout -->
+  <div class="main-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <div
+        class="menu-item"
+        (click)="goBack()">
+
+        <span class="menu-icon">⌂</span>
+        <span>Employee Dashboard</span>
+
+      </div>
+
+
+      <div class="menu-item active">
+
+        <span class="menu-icon">▣</span>
+        <span>Leaves</span>
+
+      </div>
+
+
+      <div
+  class="menu-item"
+  (click)="goToAttendanceHistory()">
+
+  <span class="menu-icon">▥</span>
+
+  <span>Attendance History</span>
+
+</div>
+
+    </aside>
+
+
+    <!-- Content -->
+    <main class="content">
+
+      <h2>Leave History</h2>
+
+
+      <!-- Error Message -->
+<div
+  class="error"
+  *ngIf="errorMessage">
+
+  {{ errorMessage }}
+
+</div>
+
+
+<!-- Success Message -->
+<div
+  class="success"
+  *ngIf="successMessage">
+
+  {{ successMessage }}
+
+</div>
+
+
+      <!-- Leave Table -->
+      <div
+        class="table-container"
+        *ngIf="leaves.length > 0">
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>ID</th>
+
+              <th>Type</th>
+
+              <th>Reason</th>
+
+              <th>Leave Date</th>
+
+              <th>Status</th>
+
+              <th>Action</th>
+
+            </tr>
+
+          </thead>
+
+
+          <tbody>
+
+            <tr *ngFor="let leave of leaves">
+
+              <td>
+                {{ leave.leaveId }}
+              </td>
+
+
+              <td>
+                {{ leave.leaveType }}
+              </td>
+
+
+              <td>
+                {{ leave.reason }}
+              </td>
+
+
+              <td>
+
+                {{ leave.startDate | date:'yyyy-MM-dd' }}
+
+                -
+
+                {{ leave.endDate | date:'yyyy-MM-dd' }}
+
+              </td>
+
+
+              <td>
+
+                <span
+                  class="status"
+                  [ngClass]="{
+                    'pending': leave.status === 'Pending',
+                    'approved': leave.status === 'Approved',
+                    'rejected': leave.status === 'Rejected'
+                  }">
+
+                  {{ leave.status }}
+
+                </span>
+
+              </td>
+
+
+<td class="action-cell">
+
+  <!-- Pending leave -->
+  <button
+    *ngIf="leave.status === 'Pending'"
+    class="cancel-button"
+    (click)="cancelLeave(leave)">
+    Cancel
+  </button>
+
+  <!-- Non-pending leave -->
+  <button
+    *ngIf="leave.status !== 'Pending'"
+    class="view-button"
+    (click)="viewLeave(leave)">
+    View
+  </button>
+
+</td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+
+      <!-- No records -->
+      <div
+        class="no-records"
+        *ngIf="leaves.length === 0 && !errorMessage">
+
+        No leave records found.
+
+      </div>
+
+    </main>
+
+  </div>
+
+</div>
