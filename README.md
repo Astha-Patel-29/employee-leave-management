@@ -46,5 +46,3 @@ ng serve
 Open `http://localhost:4200` in your browser.
 
 
-## Author
-Astha Patel
